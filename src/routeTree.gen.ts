@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as ProductsRouteImport } from './routes/products'
 import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as PerformanceRouteImport } from './routes/performance'
 import { Route as ExplainabilityRouteImport } from './routes/explainability'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as IndexRouteImport } from './routes/index'
@@ -23,6 +24,11 @@ const ProductsRoute = ProductsRouteImport.update({
 const PricingRoute = PricingRouteImport.update({
   id: '/pricing',
   path: '/pricing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PerformanceRoute = PerformanceRouteImport.update({
+  id: '/performance',
+  path: '/performance',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ExplainabilityRoute = ExplainabilityRouteImport.update({
@@ -45,6 +51,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/dashboard': typeof DashboardRoute
   '/explainability': typeof ExplainabilityRoute
+  '/performance': typeof PerformanceRoute
   '/pricing': typeof PricingRoute
   '/products': typeof ProductsRoute
 }
@@ -52,6 +59,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/dashboard': typeof DashboardRoute
   '/explainability': typeof ExplainabilityRoute
+  '/performance': typeof PerformanceRoute
   '/pricing': typeof PricingRoute
   '/products': typeof ProductsRoute
 }
@@ -60,19 +68,33 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/dashboard': typeof DashboardRoute
   '/explainability': typeof ExplainabilityRoute
+  '/performance': typeof PerformanceRoute
   '/pricing': typeof PricingRoute
   '/products': typeof ProductsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/dashboard' | '/explainability' | '/pricing' | '/products'
+  fullPaths:
+    | '/'
+    | '/dashboard'
+    | '/explainability'
+    | '/performance'
+    | '/pricing'
+    | '/products'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/dashboard' | '/explainability' | '/pricing' | '/products'
+  to:
+    | '/'
+    | '/dashboard'
+    | '/explainability'
+    | '/performance'
+    | '/pricing'
+    | '/products'
   id:
     | '__root__'
     | '/'
     | '/dashboard'
     | '/explainability'
+    | '/performance'
     | '/pricing'
     | '/products'
   fileRoutesById: FileRoutesById
@@ -81,6 +103,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   DashboardRoute: typeof DashboardRoute
   ExplainabilityRoute: typeof ExplainabilityRoute
+  PerformanceRoute: typeof PerformanceRoute
   PricingRoute: typeof PricingRoute
   ProductsRoute: typeof ProductsRoute
 }
@@ -99,6 +122,13 @@ declare module '@tanstack/react-router' {
       path: '/pricing'
       fullPath: '/pricing'
       preLoaderRoute: typeof PricingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/performance': {
+      id: '/performance'
+      path: '/performance'
+      fullPath: '/performance'
+      preLoaderRoute: typeof PerformanceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/explainability': {
@@ -129,6 +159,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DashboardRoute: DashboardRoute,
   ExplainabilityRoute: ExplainabilityRoute,
+  PerformanceRoute: PerformanceRoute,
   PricingRoute: PricingRoute,
   ProductsRoute: ProductsRoute,
 }
